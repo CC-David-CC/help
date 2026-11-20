@@ -17,7 +17,7 @@ export function mount(host){
   '. For WebOS integration issues, start there. I use that tracker to patch WebOS quickly and send fixes back to the appropriate upstream project as pull requests.');
  const cad=host.ui.make('p','','Special thanks to the creators of ');
  cad.append(externalLink('JSketcher','https://github.com/xibyte/jsketcher'),
-  ' for building a browser-based CAD tool before large language models became widely available. I asked a question on their GitHub and am still waiting for a reply. The JSketcher team is welcome to reuse my WebOS contributions under the licenses that cover them.');
+  ' for building a browser-based CAD tool before large language models became widely available and showing me what browsers can do well.');
  const internet=host.ui.make('p','','I also thank the researchers and engineers at ARPA and DARPA, in universities, and in industry who built ');
  internet.append(externalLink('ARPANET and the early Internet','https://www.darpa.mil/news/features/arpanet'),
   '. From 1997 through 2011, I learned from the online tools and communities that grew from that work.');
