@@ -24,11 +24,38 @@ export function mount(host){
  const kernels=host.ui.make('p','','Open CAD kernels such as ');
  kernels.append(externalLink('USD BRep','https://github.com/NVIDIA-Omniverse/usd-brep'),
   ' give us more ways to build on that work. Special thanks to Jensen Huang for championing CUDA and making GPU computing more accessible.');
+ const projectCredits=host.ui.make('ul','');
+ for(const credit of [
+  'SolidCraft by bherbruck',
+  'LightCraft Classic by emmertex',
+  'MailCraft by UCS Care Group',
+  'Honeydew and Paint.RS by daijro',
+  'SubCraft by Aalzard',
+  'PaintCraft by replicraft',
+  'Picasso Suite by fabox-os',
+  'Retake (based on Altered Audio Editor) by The GeekCast Radio Network',
+  'Align by FedyaLight',
+  'FireCraft by aliasfoxkde',
+  'MatCraft by NibrasAz7',
+  'Transit by transit-audio',
+  'OxiGuitar by Mateus Rocha de Paula',
+  'MixStudio by soulspin',
+  'ProCraft by artcraft-android',
+  'TraceDraw by tracedraw',
+  'EarthCraft by therichronicles and PixelSoftwareStudios',
+  'ClothCraft by erythrofr',
+  'TextCraft by cmspeedau',
+  'PixelCraft by asad-albadi',
+  'HumanMotionCraft by YalKouassi',
+  'OxyBrush by crisprintsstuff',
+ ]) projectCredits.append(host.ui.make('li','',credit));
  body.append(
   host.ui.make('h2','','Desktop help'),
   contact,
   host.ui.make('p','','The Linux terminal has a separate temporary guest filesystem. Changes made there are not synchronized with your account files.'),
   host.ui.make('h2','','Open-source credits'),
+  host.ui.make('p','','Open-source apps by ArtCraft, along with these independent projects'),
+  projectCredits,
   host.ui.make('p','','Codex and I pulled WebOS together quickly, building on the quality open-source work of thousands of contributors. The Git histories of its 131 projects and components record 4,951 contributor credits, counted once per contributor per project.'),
   host.ui.make('p','','Thank you to everyone who created, maintained, tested, documented, and shared the tools WebOS builds on.'),
   cad,
