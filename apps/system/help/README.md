@@ -1,5 +1,17 @@
 # Desktop Help
 
-Help is a small, static window. It identifies the service as a beta, links to the support email, and explains that the Linux terminal's guest filesystem is temporary and separate from account files. It has no editable document, network connection, or account-file access. Closing the window releases the app instance.
+The Desktop opens this window from Apps → Help. The public viewer bundles
+`apps/system/help/index.mjs` from this repository. The package export in
+`webos/index.mjs` is a separate guide with a different host interface.
 
-`tests/help-workflow.test.mjs` checks the support link, wording, layout, and repeated open/close against a registered account. Desktop, phone-sized and 4K-sized layouts passed locally; desktop and phone-sized layouts passed on the live test site. These are viewport-emulation checks, not physical-device testing.
+Search the quick guides by app or task. Expand a topic to see the steps.
+An Open button uses the same Desktop launch entry as the Apps menu. Escape
+or Clear search resets the filter. No app opens automatically. Each Help
+window keeps its search and expanded topics until closed. The contact link,
+terminal storage note, issue reporting steps and project credits remain below.
+
+Run `node --test tests/desktop-help.test.mjs` to check the public entry.
+In a browser, search for an unknown topic and clear it. Search for Files
+and download, open the matching guide, then choose Open Files. Confirm the
+window opens and returning to Help preserves the filter. Check the buttons
+in dark mode and make sure closing and reopening Help resets the filter.
