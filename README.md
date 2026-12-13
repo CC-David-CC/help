@@ -67,3 +67,17 @@ They also checked command parity and changed accounts. These are directory
 checks. Only Files and GPU Monitor were launched from Help. Live account
 grants, physical touch, external communication and other browsers remain
 unverified for this revision.
+
+## WebOS first-use checks on December 13, 2026
+
+In **Help**, try **Manage users**, **Sponsorships**, **API keys**, **renewal**
+or **business reference**. The last query includes both account settings and
+Fleet. Pick a guide when several match. Guests see sign-in guidance for
+restricted settings. The signed-in `find-help` command searches the same
+instructions. The checks included an empty result and returning from Account
+Management with the query still present.
+
+The local WebOS checks used Chromium 141 with an Intel UHD 620 and with
+SwiftShader software rendering at 390 and 1366 CSS pixels. An 820 pixel
+layout ran in software. Touch was emulated. Physical phones and assistive
+technology still need separate trials.

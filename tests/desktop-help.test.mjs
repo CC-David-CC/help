@@ -174,3 +174,54 @@ test('account menu changes are rechecked at launch and read-only commands share 
   open();
   assert.deepEqual(f.opened, ['WebOS Chat']);
 });
+
+test('account settings queries share matches across search, keyboard and find-help', t => {
+  let find;
+  const menu = [{name:'System Tools',children:[{name:'Account Management'}]}];
+  const f = fixture({
+    storage:{signedInSubject:() => 'fixture'},
+    desktop:{applicationItems:() => menu},
+    commands:{register(spec, handler) {
+      assert.equal(spec.id, 'find-help');
+      find = handler;
+      return () => {};
+    }}
+  });
+  t.after(() => f.app.dispose());
+  for (const query of ['Business reference','Manage users','Sponsorships','API keys','renewal','My businesses']) {
+    f.filter(query);
+    const {tasks} = find({query});
+    // Fleet also explains how to search by business and reference. Keep that match.
+    const expected = query === 'Business reference' ? ['Account Management','Fleet'] : ['Account Management'];
+    assert.deepEqual(tasks.map(t => t.app), expected, query);
+    assert.deepEqual(f.visible().map(row => row.children[0].textContent), tasks.map(t => t.app + ' — ' + t.task +
+      (t.access ? ' · ' + t.access : '')));
+    const [guide] = f.visible();
+    assert.equal(tasks[0].path, 'Apps → System Tools → Account Management');
+    assert.equal(tasks[0].available, true);
+    assert.match(tasks[0].instructions, /makes it active.*My account to return without switching/);
+    assert.ok(guide.children.some(node => node.textContent === tasks[0].instructions));
+    f.input.dispatchEvent(Object.assign(new Event('keydown'), {key:'Enter'}));
+    if (expected.length === 1) {
+      assert.equal(guide.open, true);
+      assert.equal(guide.children[0].focused, true);
+    } else assert.ok(f.visible().every(row => !row.open));
+  }
+  assert.deepEqual(f.opened, []);
+  menu.length = 0;
+  assert.equal(find({query:'Manage users'}).tasks[0].available, false);
+  f.button('Open Account Management').dispatchEvent(new Event('click'));
+  assert.deepEqual(f.opened, []);
+});
+
+test('public guidance about account controls does not unlock the app for guests', t => {
+  const f = fixture({desktop:{applicationItems:() => []}, commands:{register:() => assert.fail()}});
+  t.after(() => f.app.dispose());
+  f.filter('Manage users');
+  assert.equal(f.visible().length, 1);
+  assert.match(f.visible()[0].children[0].textContent, /Sign in/);
+  const launch = f.button('Open Account Management');
+  assert.equal(launch.hidden, true);
+  launch.dispatchEvent(new Event('click'));
+  assert.deepEqual(f.opened, []);
+});

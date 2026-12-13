@@ -16,7 +16,7 @@ const guides = [
  ['Ledger', 'Review a transfer',
   'Sign in to use your wallet. Open Organization wallets. To fund an organization, choose Pay an organization from my wallet and search by name. Review payment shows the recipient, fees and debit. Stop before Confirm payment to avoid spending CC.'],
  ['Account Management', 'Find profile and business settings',
-  'Open My account to edit your display name, avatar or password. My businesses lists workspaces available to you. Permissions determine which settings appear. If loading fails, choose Try again.', true],
+  'Open My account to edit your display name, avatar or password. Keep API keys private. In My businesses, opening a business by name or business reference makes it active. Choose My account to return without switching. Check your renewal payer in Sponsorships. Permissions determine which settings appear, including Manage users. If loading fails, choose Try again.', true],
  ['WebOS Chat', 'Find a friend',
   'Search by username or display name. Check the username before sending a friend request. After they accept, choose Message. To change your display name, open your name at the top.', true],
  ['Inventory', 'Find a branch transfer',
